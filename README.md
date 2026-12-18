@@ -1,6 +1,6 @@
 # HRMS — Human Resource Management System (Starter Template)
 
-Welcome to the **HRMS** final-year MCA group project repository.  
+Welcome to the **HRMS** group project repository.  
 This `main` branch contains the **starter project structure** for both the frontend and backend so all team members can build their assigned modules independently on feature branches without merge conflicts.
 
 ---
