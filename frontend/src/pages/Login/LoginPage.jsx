@@ -1,0 +1,100 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Building2, Mail, Lock, ArrowRight } from 'lucide-react';
+import { Button, Input, ErrorMessage } from '../../components/common';
+
+/**
+ * Placeholder Login Page for the HRMS starter template.
+ * NOTE: Authentication is intentionally mocked via useAuthPlaceholder.
+ * Replace handleSubmit with a real REST API login request once auth is implemented.
+ */
+export function LoginPage({ onLogin }) {
+  const navigate = useNavigate();
+  const [identifier, setIdentifier] = useState('coordinator@hrms.local');
+  const [password, setPassword] = useState('demo1234');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setError('');
+
+    if (!identifier.trim() || !password.trim()) {
+      setError('Please enter both your email/username and password.');
+      return;
+    }
+
+    onLogin(identifier);
+    navigate('/dashboard', { replace: true });
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-md">
+        {/* HRMS Branding */}
+        <div className="text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+            <Building2 className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+            HRMS Portal
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Human Resource Management System — Starter Workspace
+          </p>
+        </div>
+
+        {/* Login Card */}
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="mb-5">
+            <h2 className="text-lg font-semibold text-slate-900">Sign in to your account</h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Placeholder login flow for team development and UI preview.
+            </p>
+          </div>
+
+          {error && (
+            <div className="mb-4">
+              <ErrorMessage title="Missing Credentials" message={error} />
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              label="Email or Username"
+              name="identifier"
+              type="text"
+              icon={Mail}
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              placeholder="you@company.com"
+              autoComplete="username"
+            />
+
+            <Input
+              label="Password"
+              name="password"
+              type="password"
+              icon={Lock}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+              autoComplete="current-password"
+            />
+
+            <Button type="submit" className="w-full" size="lg">
+              <span>Sign In</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </form>
+
+          <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+            <p className="font-semibold text-slate-700">Demo Access Note</p>
+            <p className="mt-0.5">
+              Any non-empty credentials will enter the starter dashboard. Real authentication will be integrated in a dedicated feature branch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
