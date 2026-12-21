@@ -1,15 +1,22 @@
 import { Badge, Button, Card, PageHeader } from "../../components/common";
 
 const employees = [
-  { id: 1, name: "Anjali Nair", dept: "Engineering", basic: 60000, hra: 24000, deductions: 7200, status: "Paid" },
-  { id: 2, name: "Rahul Menon", dept: "Design", basic: 45000, hra: 18000, deductions: 5400, status: "Paid" },
-  { id: 3, name: "Sneha Pillai", dept: "HR", basic: 40000, hra: 16000, deductions: 4800, status: "Pending" },
+  { id: 1, name: "Anjali Nair", dept: "Engineering", basic: 60000, hra: 24000,incentive:5000, deductions: 7200, status: "Paid" },
+  { id: 2, name: "Rahul Menon", dept: "Design", basic: 45000, hra: 18000,incentive:3000, deductions: 5400, status: "Paid" },
+  { id: 3, name: "Sneha Pillai", dept: "HR", basic: 40000, hra: 16000,incentive:0, deductions: 4800, status: "Pending" },
 ];
 const format = (n) => "Rs. " + n.toLocaleString("en-IN");
+const calculateSalary = (e) => {
+  const gross = e.basic + e.hra + (e.incentive || 0);
+  const pf = Math.round(e.basic * 0.12);
+  const net = gross - pf;
+  return { gross, pf, net };
+};
+
 
 export  function PayrollPage() {
   const totalNet = employees.reduce(
-    (sum, e) => sum + e.basic + e.hra - e.deductions,
+    (sum, e) => sum + calculateSalary(e).net,
     0
   );
 
@@ -45,7 +52,8 @@ export  function PayrollPage() {
                 <th>Department</th>
                 <th>Basic</th>
                 <th>HRA</th>
-                <th>Deductions</th>
+                <th>Incentive</th>
+                <th>PF Deduction</th>
                 <th>Net Salary</th>
                 <th>Status</th>
               </tr>
@@ -57,9 +65,10 @@ export  function PayrollPage() {
                   <td>{e.dept}</td>
                   <td>{format(e.basic)}</td>
                   <td>{format(e.hra)}</td>
-                  <td>{format(e.deductions)}</td>
+                  <td>{format(e.incentive)}</td>
+                  <td>{format(calculateSalary(e).pf)}</td>
                   <td className="font-semibold">
-                    {format(e.basic + e.hra - e.deductions)}
+                    {format(calculateSalary(e).net)}
                   </td>
                   <td>
                     <Badge>{e.status}</Badge>
