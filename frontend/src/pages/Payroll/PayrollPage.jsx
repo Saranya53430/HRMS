@@ -1,5 +1,5 @@
 import { Badge, Button, Card, PageHeader } from "../../components/common";
-
+import { useState } from "react";
 const employees = [
   { id: 1, name: "Anjali Nair", dept: "Engineering", basic: 60000, hra: 24000,incentive:5000, deductions: 7200, status: "Paid" },
   { id: 2, name: "Rahul Menon", dept: "Design", basic: 45000, hra: 18000,incentive:3000, deductions: 5400, status: "Paid" },
@@ -15,6 +15,7 @@ const calculateSalary = (e) => {
 
 
 export  function PayrollPage() {
+  const [selected,setSelected]=useState(null);
   const totalNet = employees.reduce(
     (sum, e) => sum + calculateSalary(e).net,
     0
@@ -56,6 +57,7 @@ export  function PayrollPage() {
                 <th>PF Deduction</th>
                 <th>Net Salary</th>
                 <th>Status</th>
+                <th>Payslip</th>
               </tr>
             </thead>
             <tbody>
@@ -73,12 +75,25 @@ export  function PayrollPage() {
                   <td>
                     <Badge>{e.status}</Badge>
                   </td>
+                  <td><button onClick={() => setSelected(e)}>View</button></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </Card>
+      {selected && (
+  <Card>
+    <h3>Payslip - {selected.name}</h3>
+    <p>Department: {selected.dept}</p>
+    <p>Basic: {format(selected.basic)}</p>
+    <p>HRA: {format(selected.hra)}</p>
+    <p>Incentive: {format(selected.incentive)}</p>
+    <p>PF: {format(calculateSalary(selected).pf)}</p>
+    <p>Net Salary: {format(calculateSalary(selected).net)}</p>
+    <button onClick={() => setSelected(null)}>Close</button>
+  </Card>
+)}
     </div>  
   );
 }
