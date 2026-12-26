@@ -8,3 +8,8 @@
     background-color: #f8fafc;
   }
 }
+@media print {
+  body * { visibility: hidden; }
+  #payslip, #payslip * { visibility: visible; }
+  #payslip { position: absolute; top: 0; left: 0; width: 100%; }
+}
