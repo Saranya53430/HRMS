@@ -9,6 +9,7 @@ import { PayrollPage } from '../pages/Payroll/PayrollPage';
 import { RecruitmentPage } from '../pages/Recruitment/RecruitmentPage';
 import { PerformancePage } from '../pages/Performance/PerformancePage';
 import { SettingsPage } from '../pages/Settings/SettingsPage';
+import { CandidatePortalRoutes } from '../pages/Recruitment/candidatePortal/CandidatePortalRoutes';
 
 /**
  * Central route configuration for the HRMS frontend.
@@ -16,6 +17,8 @@ import { SettingsPage } from '../pages/Settings/SettingsPage';
 export function AppRoutes({ user, isAuthenticated, onLogin, onLogout }) {
   return (
     <Routes>
+      <Route path="/candidate/*" element={<CandidatePortalRoutes />} />
+
       <Route
         path="/login"
         element={
