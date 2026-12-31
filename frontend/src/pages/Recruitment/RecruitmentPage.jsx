@@ -11,6 +11,8 @@ import {
   Table,
 } from '../../components/common';
 import { recruitmentService, USE_MOCK } from '../../services/recruitmentService';
+import { ROLES, normalizeRole } from '../../utils/roles';
+import { ManagerInterviewsView } from './ManagerInterviewsView';
 
 const EMPTY_VACANCY = {
   job_title: '', department_id: '', designation_id: '', job_description: '',
@@ -183,7 +185,7 @@ function OptionDropdown({
   );
 }
 
-export function RecruitmentPage() {
+function HrRecruitmentPage() {
   const [tab, setTab] = useState('overview');
   const [activeView, setActiveView] = useState('overview');
   const [selectedVacancy, setSelectedVacancy] = useState(null);
@@ -993,4 +995,12 @@ export function RecruitmentPage() {
       </Modal>
     </div>
   );
+}
+
+export function RecruitmentPage() {
+  const currentUser = readCurrentUser();
+  if (normalizeRole(currentUser?.role) === ROLES.MANAGER) {
+    return <ManagerInterviewsView />;
+  }
+  return <HrRecruitmentPage />;
 }

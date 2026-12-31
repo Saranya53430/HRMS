@@ -101,11 +101,34 @@ let mockApplicants = [
   { id: 'app-010', vacancy_id: 'vac-004', full_name: 'Zara Khan', email: 'zara.khan@example.com', resume_url: 'https://example.com/resumes/zara-khan.pdf', keyword_score: 91, matched_keywords: ['B2B Sales', 'Pipeline', 'Account Expansion'], stage: 'Auto-Shortlisted', applied_at: '2026-12-26T10:10:00Z' },
 ];
 
-let mockInterviews = [
+const INTERVIEWS_STORAGE_KEY = 'hrms_recruitment_interviews_v1';
+
+const DEFAULT_MOCK_INTERVIEWS = [
   { id: 'intv-001', vacancy_id: 'vac-001', applicant_id: 'app-004', candidate_name: 'Sana Ali', job_title: 'Frontend Engineer', interview_date: '2026-12-30', interview_time: '10:30', mode: 'Online', interviewer_id: 'int-1', manager_id: 'mgr-1', meeting_link: 'https://meet.example.com/hrms-001', status: 'Scheduled' },
   { id: 'intv-002', vacancy_id: 'vac-001', applicant_id: 'app-002', candidate_name: 'Neha Reddy', job_title: 'Frontend Engineer', interview_date: '2027-01-02', interview_time: '14:00', mode: 'In-Person', interviewer_id: 'int-2', manager_id: 'mgr-1', location: 'Bengaluru Office - Room 4B', status: 'Scheduled' },
   { id: 'intv-003', vacancy_id: 'vac-002', applicant_id: 'app-006', candidate_name: 'Ishaan Gupta', job_title: 'Engineering Lead', interview_date: '2027-01-05', interview_time: '11:00', mode: 'Phone', interviewer_id: 'int-3', manager_id: 'mgr-2', status: 'Scheduled' },
 ];
+
+const loadMockInterviews = () => {
+  try {
+    const raw = localStorage.getItem(INTERVIEWS_STORAGE_KEY);
+    if (!raw) return clone(DEFAULT_MOCK_INTERVIEWS);
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : clone(DEFAULT_MOCK_INTERVIEWS);
+  } catch {
+    return clone(DEFAULT_MOCK_INTERVIEWS);
+  }
+};
+
+const persistMockInterviews = () => {
+  try {
+    localStorage.setItem(INTERVIEWS_STORAGE_KEY, JSON.stringify(mockInterviews));
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+};
+
+let mockInterviews = loadMockInterviews();
 
 let mockOffers = [
   { id: 'offer-001', applicant_id: 'app-005', vacancy_id: 'vac-001', candidate_name: 'Rohan Das', job_title: 'Frontend Engineer', salary: 1050000, joining_date: '2027-02-01', status: 'Accepted', sent_at: '2026-12-27T10:00:00Z' },
@@ -140,9 +163,9 @@ const mockApi = {
   async rejectApplicant(id) { await delay(); const row = mockApplicants.find((item) => item.id === id); if (!row) throw new Error('Applicant not found.'); row.stage = 'Rejected'; return mockResponse(row); },
   async updateApplicantStage(id, stage) { await delay(); const row = mockApplicants.find((item) => item.id === id); if (!row) throw new Error('Applicant not found.'); row.stage = stage; return mockResponse(row); },
   async viewApplicantResume(id) { await delay(); const row = mockApplicants.find((item) => item.id === id); if (!row) throw new Error('Applicant not found.'); return mockResponse(row.resume_url); },
-  async listInterviews() { await delay(); return mockResponse(mockInterviews); },
-  async scheduleInterview(interview) { await delay(); const vacancy = mockVacancies.find((item) => item.id === interview.vacancy_id); const applicant = mockApplicants.find((item) => item.id === interview.applicant_id); const row = { ...clone(interview), id: nextId('intv'), candidate_name: applicant?.full_name, job_title: vacancy?.job_title, status: 'Scheduled' }; mockInterviews.unshift(row); if (applicant) applicant.stage = 'Interview Scheduled'; if (vacancy) vacancy.interview_count = (vacancy.interview_count || 0) + 1; return mockResponse(row); },
-  async logInterviewFeedback(id, feedback) { await delay(); const row = mockInterviews.find((item) => item.id === id); if (!row) throw new Error('Interview not found.'); Object.assign(row, clone(feedback), { status: feedback.outcome || 'Completed' }); return mockResponse(row); },
+  async listInterviews() { await delay(); mockInterviews = loadMockInterviews(); return mockResponse(mockInterviews); },
+  async scheduleInterview(interview) { await delay(); const vacancy = mockVacancies.find((item) => item.id === interview.vacancy_id); const applicant = mockApplicants.find((item) => item.id === interview.applicant_id); const row = { ...clone(interview), id: nextId('intv'), candidate_name: applicant?.full_name, job_title: vacancy?.job_title, status: 'Scheduled', assigned_at: new Date().toISOString() }; mockInterviews.unshift(row); persistMockInterviews(); if (applicant) applicant.stage = 'Interview Scheduled'; if (vacancy) vacancy.interview_count = (vacancy.interview_count || 0) + 1; return mockResponse(row); },
+  async logInterviewFeedback(id, feedback) { await delay(); mockInterviews = loadMockInterviews(); const row = mockInterviews.find((item) => item.id === id); if (!row) throw new Error('Interview not found.'); Object.assign(row, clone(feedback), { status: feedback.status || feedback.outcome || 'Completed', updated_at: feedback.updated_at || new Date().toISOString() }); persistMockInterviews(); return mockResponse(row); },
   async listOffers() { await delay(); return mockResponse(mockOffers); },
   async generateOffer(offer) { await delay(); const vacancy = mockVacancies.find((item) => item.id === offer.vacancy_id); const applicant = mockApplicants.find((item) => item.id === offer.applicant_id); const row = { ...clone(offer), id: nextId('offer'), candidate_name: applicant?.full_name, job_title: vacancy?.job_title, status: 'Draft' }; mockOffers.unshift(row); return mockResponse(row); },
   async sendOffer(id) { await delay(); const row = mockOffers.find((item) => item.id === id); if (!row) throw new Error('Offer not found.'); row.status = 'Sent'; row.sent_at = new Date().toISOString(); return mockResponse(row); },
