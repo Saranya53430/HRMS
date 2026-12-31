@@ -21,6 +21,7 @@ import {
 import { StatCard } from '../../components/dashboard/StatCard';
 import { fetchHealthStatus } from '../../services/healthService';
 import { formatNumber } from '../../utils/formatters';
+import { ROLES, ROLE_META } from '../../utils/roles';
 import {
   DASHBOARD_SUMMARY_STATS,
   ATTENDANCE_OVERVIEW_DATA,
@@ -80,7 +81,12 @@ export function DashboardPage() {
         title="HRMS Dashboard"
         description="Organization overview using sample starter data. Module teams will replace each widget with live API data."
         breadcrumbs={[{ label: 'Dashboard' }]}
-        badge={<Badge tone="amber">Sample Data Mode</Badge>}
+        badge={
+          <>
+            <Badge tone={ROLE_META[ROLES.HR].tone}>{ROLE_META[ROLES.HR].badge}</Badge>
+            <Badge tone="amber">Sample Data Mode</Badge>
+          </>
+        }
       />
 
       {/* KPI Summary Cards */}
