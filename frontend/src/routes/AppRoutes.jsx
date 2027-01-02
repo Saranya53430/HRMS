@@ -8,6 +8,9 @@ import { EmployeesPage } from '../pages/Employees/EmployeesPage';
 import { AttendancePage } from '../pages/Attendance/AttendancePage';
 import { LeavesPage } from '../pages/Leaves/LeavesPage';
 import { PayrollPage } from '../pages/Payroll/PayrollPage';
+import  AdminPayroll  from '../pages/Payroll/Admin/AdminPayroll';
+import  HRPayroll  from '../pages/Payroll/HR/HRPayroll';
+import  ManagerPayroll  from '../pages/Payroll/Manager/ManagerPayroll';
 import { RecruitmentPage } from '../pages/Recruitment/RecruitmentPage';
 import { PerformancePage } from '../pages/Performance/PerformancePage';
 import { SettingsPage } from '../pages/Settings/SettingsPage';
@@ -24,6 +27,8 @@ export function AppRoutes({ user, isAuthenticated, onLogin, onLogout }) {
     if (role === ROLES.ADMIN) return <AdminDashboard />;
     if (role === ROLES.MANAGER) return <ManagerDashboard />;
     return <DashboardPage />;
+
+
   };
 
   return (
@@ -56,8 +61,8 @@ export function AppRoutes({ user, isAuthenticated, onLogin, onLogout }) {
         <Route path="/leaves" element={<LeavesPage user={user} />} />
         <Route
           path="/payroll"
-          element={role === ROLES.MANAGER ? <Navigate to="/dashboard" replace /> : <PayrollPage />}
-        />
+element={role === ROLES.ADMIN ? <AdminPayroll /> : role === ROLES.HR ? <HRPayroll /> : role === ROLES.MANAGER ? <ManagerPayroll /> : <payrollPage />}         
+/>
         <Route path="/recruitment" element={<RecruitmentPage />} />
         <Route path="/performance" element={<PerformancePage />} />
         <Route
