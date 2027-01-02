@@ -1,40 +1,61 @@
-import { ModuleStarterPage } from '../../components/common';
+import { ShieldAlert } from "lucide-react";
+import { Card, EmptyState, PageHeader } from "../../components/common";
+import { ROLES, normalizeRole } from "../../utils/roles";
+import { AdminDashboard } from "./AdminDashboard/AdminDashboard.jsx";
+import { HRDashboard } from "./HRDashboard/HRDashboard.jsx";
+import { ManagerDashboard } from "./ManagerDashboard/ManagerDashboard.jsx";
+import "./leaves.css";
 
-const LEAVE_SECTIONS = [
-  {
-    title: 'Leave Requests',
-    description: 'List of submitted leave applications with status tracking and date ranges.',
-  },
-  {
-    title: 'Apply for Leave',
-    description: 'Leave application form supporting leave type, dates, duration, and reason.',
-  },
-  {
-    title: 'Pending Approvals',
-    description: 'Manager and HR review queue to approve or reject pending leave requests.',
-  },
-  {
-    title: 'Leave Balance',
-    description: 'Remaining leave quota breakdown by leave category for each employee.',
-  },
-  {
-    title: 'Holiday Calendar',
-    description: 'Organization-wide list of public holidays and scheduled non-working days.',
-  },
-];
+const KNOWN_ROLE_VALUES = new Set([
+  ROLES.ADMIN,
+  ROLES.HR,
+  ROLES.MANAGER,
+  "hr administrator",
+]);
 
-/**
- * Starter page for the Leave Management module.
- * Assigned developer: Aswin
- */
-export function LeavesPage() {
-  return (
-    <ModuleStarterPage
-      title="Leave Management"
-      description="Handle leave applications, approval workflows, leave balances, and the holiday calendar."
-      developer="Aswin"
-      branchName="feature/leave-management"
-      sections={LEAVE_SECTIONS}
-    />
-  );
+function resolveValidatedRole(rawRole) {
+  if (typeof rawRole !== "string") return null;
+  const cleaned = rawRole.trim().toLowerCase();
+  if (!cleaned || !KNOWN_ROLE_VALUES.has(cleaned)) return null;
+  return normalizeRole(cleaned);
+}
+
+export function LeavesPage({ user }) {
+  const role = resolveValidatedRole(user?.role);
+
+  if (!role) {
+    return (
+      <div className="leave-dashboard">
+        <PageHeader
+          title="Leave Management"
+          description="Unable to verify your role for Leave Management access."
+          breadcrumbs={[
+            { label: "Dashboard", to: "/dashboard" },
+            { label: "Leave Management" },
+          ]}
+        />
+        <Card>
+          <EmptyState
+            icon={ShieldAlert}
+            title="Access Denied"
+            description="Your account role is missing or unrecognized. Please sign in again with a valid role to access Leave Management."
+          />
+        </Card>
+      </div>
+    );
+  }
+
+  if (role === ROLES.ADMIN) {
+    return <AdminDashboard />;
+  }
+
+  if (role === ROLES.HR) {
+    return <HRDashboard />;
+  }
+
+  if (role === ROLES.MANAGER) {
+    return <ManagerDashboard />;
+  }
+
+  return null;
 }

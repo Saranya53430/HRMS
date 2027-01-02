@@ -12,6 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '../../utils/formatters';
+import { useAuthPlaceholder } from '../../hooks/useAuthPlaceholder';
+import { ROLES, ROLE_NAV_PATHS, normalizeRole } from '../../utils/roles';
 
 export const SIDEBAR_NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
@@ -24,10 +26,24 @@ export const SIDEBAR_NAV_ITEMS = [
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
 
+const MANAGER_NAV_LABELS = {
+  '/dashboard': 'Dashboard',
+  '/employees': 'Team Directory',
+  '/attendance': 'Team Attendance',
+  '/leaves': 'Leave Approvals',
+  '/recruitment': 'Assigned Interviews',
+  '/performance': 'Team Performance',
+};
+
 /**
  * Responsive navigation sidebar for the HRMS dashboard layout.
  */
 export function Sidebar({ isOpen, onClose }) {
+  const { user } = useAuthPlaceholder();
+  const role = normalizeRole(user?.role);
+  const allowedPaths = ROLE_NAV_PATHS[role] || ROLE_NAV_PATHS[ROLES.HR];
+  const visibleNavItems = SIDEBAR_NAV_ITEMS.filter((item) => allowedPaths.includes(item.to));
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -73,8 +89,10 @@ export function Sidebar({ isOpen, onClose }) {
           <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Modules
           </p>
-          {SIDEBAR_NAV_ITEMS.map((item) => {
+          {visibleNavItems.map((item) => {
             const Icon = item.icon;
+            const label =
+              role === ROLES.MANAGER ? MANAGER_NAV_LABELS[item.to] || item.label : item.label;
             return (
               <NavLink
                 key={item.to}
@@ -90,7 +108,7 @@ export function Sidebar({ isOpen, onClose }) {
                 }
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">{item.label}</span>
+                <span className="truncate">{label}</span>
               </NavLink>
             );
           })}

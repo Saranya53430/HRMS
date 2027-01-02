@@ -2,6 +2,23 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Building2, Mail, Lock, ArrowRight } from 'lucide-react';
 import { Button, Input, ErrorMessage } from '../../components/common';
+import { cn } from '../../utils/formatters';
+import { ROLES, ROLE_META, ROLE_OPTIONS } from '../../utils/roles';
+
+const ROLE_BUTTON_STYLES = {
+  [ROLES.ADMIN]: {
+    active: 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600',
+    inactive: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+  },
+  [ROLES.HR]: {
+    active: 'border-emerald-600 bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600',
+    inactive: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+  },
+  [ROLES.MANAGER]: {
+    active: 'border-amber-500 bg-amber-50 text-amber-700 ring-1 ring-amber-500',
+    inactive: 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+  },
+};
 
 /**
  * Placeholder Login Page for the HRMS starter template.
@@ -12,6 +29,7 @@ export function LoginPage({ onLogin }) {
   const navigate = useNavigate();
   const [identifier, setIdentifier] = useState('coordinator@hrms.local');
   const [password, setPassword] = useState('demo1234');
+  const [selectedRole, setSelectedRole] = useState(ROLES.HR);
   const [error, setError] = useState('');
 
   const handleSubmit = (event) => {
@@ -23,7 +41,7 @@ export function LoginPage({ onLogin }) {
       return;
     }
 
-    onLogin(identifier);
+    onLogin(identifier, selectedRole);
     navigate('/dashboard', { replace: true });
   };
 
@@ -80,6 +98,37 @@ export function LoginPage({ onLogin }) {
               placeholder="Enter password"
               autoComplete="current-password"
             />
+
+            <div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <span className="text-sm font-medium text-slate-700">Demo Role</span>
+                <span className="text-[11px] text-slate-400">Preview workspace as</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Select demo role">
+                {ROLE_OPTIONS.map((roleKey) => {
+                  const isActive = selectedRole === roleKey;
+                  const styles = ROLE_BUTTON_STYLES[roleKey];
+                  return (
+                    <button
+                      key={roleKey}
+                      type="button"
+                      role="radio"
+                      aria-checked={isActive}
+                      onClick={() => setSelectedRole(roleKey)}
+                      className={cn(
+                        'rounded-lg border px-3 py-2 text-xs font-semibold transition-colors',
+                        isActive ? styles.active : styles.inactive
+                      )}
+                    >
+                      {ROLE_META[roleKey].label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-1.5 text-[11px] text-slate-500">
+                {ROLE_META[selectedRole].description}
+              </p>
+            </div>
 
             <Button type="submit" className="w-full" size="lg">
               <span>Sign In</span>
