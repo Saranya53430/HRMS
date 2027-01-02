@@ -53,7 +53,7 @@ export function AppRoutes({ user, isAuthenticated, onLogin, onLogout }) {
         <Route path="/dashboard" element={renderDashboard()} />
         <Route path="/employees" element={<EmployeesPage />} />
         <Route path="/attendance" element={<AttendancePage />} />
-        <Route path="/leaves" element={<LeavesPage />} />
+        <Route path="/leaves" element={<LeavesPage user={user} />} />
         <Route
           path="/payroll"
           element={role === ROLES.MANAGER ? <Navigate to="/dashboard" replace /> : <PayrollPage />}

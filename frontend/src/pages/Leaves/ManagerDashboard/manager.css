@@ -1,0 +1,803 @@
+/* ========================================
+   MANAGER LEAVE MANAGEMENT DASHBOARD STYLES
+   All new classes use the manager-leave- prefix
+   to prevent conflicts with HR and Admin modules.
+======================================== */
+
+.manager-leave-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.manager-leave-section .hr-summary-grid {
+    margin-bottom: 0;
+}
+
+/* Alerts / Feedback Banner */
+
+.manager-leave-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.manager-leave-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.manager-leave-alert.success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.manager-leave-alert.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.manager-leave-alert.warning {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.manager-leave-alert button {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    flex-shrink: 0;
+}
+
+/* Two-column equal-height layout */
+
+.manager-leave-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.manager-leave-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.manager-leave-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.manager-leave-card-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.manager-leave-card-header .leave-subtitle {
+    margin: 5px 0 0;
+}
+
+.manager-leave-heading-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.manager-leave-heading-icon svg {
+    color: #5038f6;
+    flex-shrink: 0;
+}
+
+.manager-leave-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid #c7d2fe;
+    color: #4f46e5;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.manager-leave-link-btn:hover {
+    background: #eef2ff;
+}
+
+/* Team Availability metrics & progress bars */
+
+.manager-leave-avail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.manager-leave-avail-stat {
+    padding: 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.manager-leave-avail-stat span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.manager-leave-avail-stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.manager-leave-progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.manager-leave-progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.manager-leave-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+}
+
+.manager-leave-progress-label {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.manager-leave-progress-value {
+    font-size: 13px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.manager-leave-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #eef2f6;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.manager-leave-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.manager-leave-progress-fill.green {
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.manager-leave-progress-fill.amber {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.manager-leave-progress-fill.indigo {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+}
+
+.manager-leave-progress-fill.red {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+/* Filters */
+
+.manager-leave-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+.manager-leave-filters-requests {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+}
+
+.manager-leave-filters-balances {
+    grid-template-columns: 1.6fr 1fr 1fr auto;
+}
+
+.manager-leave-filters-history {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+}
+
+.manager-leave-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.manager-leave-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.manager-leave-field input,
+.manager-leave-field select,
+.manager-leave-textarea {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.manager-leave-textarea {
+    height: auto;
+    padding: 10px 12px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.manager-leave-field input:focus,
+.manager-leave-field select:focus,
+.manager-leave-textarea:focus {
+    outline: none;
+    border-color: #5038f6;
+    box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.manager-leave-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.manager-leave-search-wrap svg {
+    position: absolute;
+    left: 12px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.manager-leave-search-wrap input {
+    padding-left: 36px;
+}
+
+/* Action Buttons */
+
+.manager-leave-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 15px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.manager-leave-btn:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.manager-leave-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.manager-leave-btn-sm {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12.5px;
+}
+
+.manager-leave-btn-view {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4f46e5;
+}
+
+.manager-leave-btn-view:hover:not(:disabled) {
+    background: #4f46e5;
+    border-color: #4f46e5;
+    color: #ffffff;
+}
+
+.manager-leave-btn-approve {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+.manager-leave-btn-approve:hover:not(:disabled) {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.manager-leave-btn-reject {
+    background: #ffffff;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+.manager-leave-btn-reject:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.manager-leave-action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.manager-leave-btn:focus-visible,
+.manager-leave-link-btn:focus-visible,
+.manager-leave-page-btn:focus-visible,
+.manager-leave-cal-cell:focus-visible {
+    outline: 2px solid #5038f6;
+    outline-offset: 2px;
+}
+
+/* Tables */
+
+.manager-leave-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.manager-leave-table-scroll .leave-table th,
+.manager-leave-table-scroll .leave-table td {
+    white-space: nowrap;
+}
+
+.manager-leave-emp-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.manager-leave-emp-name {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.manager-leave-emp-sub {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.manager-leave-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+.manager-leave-remarks-cell {
+    max-width: 240px;
+    white-space: normal !important;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.manager-leave-low-balance {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+/* Lists in Overview */
+
+.manager-leave-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.manager-leave-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.manager-leave-list-item:hover {
+    background: #f8fafc;
+}
+
+.manager-leave-list-meta {
+    font-size: 12.5px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Pagination */
+
+.manager-leave-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.manager-leave-pagination-info {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.manager-leave-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.manager-leave-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.manager-leave-page-btn:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.manager-leave-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.manager-leave-page-btn-active {
+    background: #5038f6;
+    border-color: #5038f6;
+    color: #ffffff;
+}
+
+/* Modal details */
+
+.manager-leave-modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.manager-leave-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.manager-leave-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+}
+
+.manager-leave-detail-full {
+    grid-column: 1 / -1;
+}
+
+.manager-leave-detail-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+}
+
+.manager-leave-detail-value {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0f172a;
+    word-break: break-word;
+}
+
+.manager-leave-inline-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.manager-leave-inline-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* ========================================
+   MONTHLY TEAM CALENDAR
+======================================== */
+
+.manager-leave-cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.manager-leave-cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.manager-leave-cal-title {
+    margin: 0 8px;
+    min-width: 160px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.manager-leave-cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.manager-leave-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.manager-leave-legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.manager-leave-legend-dot.approved {
+    background: #16a34a;
+}
+
+.manager-leave-legend-dot.pending {
+    background: #f59e0b;
+}
+
+.manager-leave-legend-dot.holiday {
+    background: #4f46e5;
+}
+
+.manager-leave-legend-dot.weekend {
+    background: #cbd5e1;
+}
+
+.manager-leave-cal-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.manager-leave-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(100px, 1fr));
+    border-top: 1px solid #e2e8f0;
+    border-left: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 700px;
+}
+
+.manager-leave-cal-weekday {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.manager-leave-cal-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-height: 92px;
+    padding: 8px;
+    background: #ffffff;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.manager-leave-cal-cell:hover {
+    background: #f8fafc;
+}
+
+.manager-leave-cal-cell.outside {
+    background: #f8fafc;
+    color: #94a3b8;
+}
+
+.manager-leave-cal-cell.weekend {
+    background: #f1f5f9;
+}
+
+.manager-leave-cal-cell.today {
+    background: #eef2ff;
+    box-shadow: inset 0 0 0 2px #5038f6;
+}
+
+.manager-leave-cal-cell.selected {
+    box-shadow: inset 0 0 0 2px #1e293b;
+}
+
+.manager-leave-cal-day {
+    font-size: 13px;
+    font-weight: 600;
+    color: inherit;
+    margin-bottom: 2px;
+}
+
+.manager-leave-cal-pill {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.manager-leave-cal-pill.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.manager-leave-cal-pill.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.manager-leave-cal-pill.holiday {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.manager-leave-cal-more {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .manager-leave-filters-requests,
+    .manager-leave-filters-history {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .manager-leave-filters-balances {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .manager-leave-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .manager-leave-filters-requests,
+    .manager-leave-filters-balances,
+    .manager-leave-filters-history,
+    .manager-leave-detail-grid,
+    .manager-leave-avail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manager-leave-btn-full-mobile {
+        width: 100%;
+    }
+}
