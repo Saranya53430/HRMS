@@ -19,7 +19,13 @@ const isDbConfigured = Boolean(
 );
 
 const poolConfig = env.db.connectionString
-  ? { connectionString: env.db.connectionString }
+  ? {
+      connectionString: env.db.connectionString,
+      ssl: { rejectUnauthorized: false },
+      max: 10,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+    }
   : {
       host: env.db.host,
       port: env.db.port,
@@ -28,7 +34,7 @@ const poolConfig = env.db.connectionString
       password: env.db.password,
       max: 10,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 2000,
+      connectionTimeoutMillis: 10000,
     };
 
 export const pool = new Pool(poolConfig);
